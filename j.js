@@ -5,7 +5,7 @@
 
   // ===== Konfigurace =====
   var END_DATE = '2026-12-14T23:59:59+01:00';
-  var TEST_ONLY_ADMIN = true;          // true = vidí jen přihlášený admin (body.admin-logged)
+  var TEST_ONLY_ADMIN = false;         // true = vidí jen přihlášený admin (body.admin-logged)
   var WEBHOOK_URL = '';                // URL …/exec z Apps Scriptu; když je prázdná, vezme se z data-webhook na stránce seznamu
   var LIST_PAGE_URL = '/seznam-jeziskovi/';
   var PRIVACY_URL = '/podminky-ochrany-osobnich-udaju/';
@@ -13,7 +13,7 @@
   var MAX_ITEMS = 50;
   var WHATSAPP = '+420 733 377 377';
 
-  var NS = window.kbrkJezisek = { version: '1' };
+  var NS = window.kbrkJezisek = { version: '2' };
 
   // ===== Pomocné =====
   function ready(fn) {
