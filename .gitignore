@@ -1,0 +1,5 @@
+# Repozitář je veřejný (jsDelivr) – nahrává se jen skript
+*
+!.gitignore
+!j.js
+!README.md
