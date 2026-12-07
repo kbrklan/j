@@ -13,7 +13,7 @@
   var MAX_ITEMS = 50;
   var WHATSAPP = '+420 733 377 377';
 
-  var NS = window.kbrkJezisek = { version: '2' };
+  var NS = window.kbrkJezisek = { version: '3' };
 
   // ===== Pomocné =====
   function ready(fn) {
@@ -94,6 +94,9 @@
     '.kj-f{margin-bottom:12px}',
     '.kj-f label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}',
     '.kj-f input[type=text],.kj-f input[type=email]{width:100%;height:44px;padding:0 12px;border:1px solid #c8c8cc;border-radius:6px;font:inherit;font-size:16px;background:#fff;color:#40444E}',
+    '.kj-f textarea{width:100%;min-height:96px;padding:10px 12px;border:1px solid #c8c8cc;border-radius:6px;font:inherit;font-size:16px;line-height:1.4;background:#fff;color:#40444E;resize:vertical}',
+    '.kj-f textarea:focus{outline:2px solid #D52B1E;outline-offset:0;border-color:#D52B1E}',
+    '.kj-opt{font-weight:400;color:#767676}',
     '.kj-f input:focus{outline:2px solid #D52B1E;outline-offset:0;border-color:#D52B1E}',
     '.kj-f.bad input{border-color:#D52B1E}',
     '.kj-err{display:none;color:#D52B1E;font-size:13px;margin-top:4px}',
@@ -388,7 +391,7 @@
 
     var prev = root.querySelector('.kj-form');
     var keep = {};
-    if (prev) ['fn', 'ln', 'em'].forEach(function (n) { keep[n] = prev.elements[n].value; });
+    if (prev) ['fn', 'ln', 'em', 'vz'].forEach(function (n) { keep[n] = prev.elements[n].value; });
 
     root.innerHTML =
       '<table class="kj-table"><thead><tr><th></th><th>Produkt</th><th>Objednací číslo</th><th style="text-align:right">Ceníková cena</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
@@ -400,6 +403,8 @@
           field('ln', 'Příjmení', 'text', 'family-name', 'Vyplňte prosím příjmení.') +
         '</div>' +
         field('em', 'E-mail', 'email', 'email', 'Zadejte prosím platný e-mail.') +
+        '<div class="kj-f"><label for="kj-vz">Vzkaz Ježíškovi <span class="kj-opt">(nepovinné)</span></label>' +
+        '<textarea id="kj-vz" name="vz" rows="4" maxlength="1000" placeholder="Třeba komu je dárek určený, jakou velikost nosí nebo co by se ještě hodilo."></textarea></div>' +
         '<div class="kj-f kj-hp" aria-hidden="true"><label>Nevyplňujte<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>' +
         '<div class="kj-f" data-f="ok"><label class="kj-ck"><input type="checkbox" name="ok" required><span>Souhlasím se <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">zpracováním osobních údajů</a> za účelem vyřízení mého přání <span class="kj-req">*</span></span></label><div class="kj-err">Bez souhlasu vám nemůžeme odpovědět.</div></div>' +
         '<div class="kj-f"><label class="kj-ck"><input type="checkbox" name="mk"><span>Chci od Motoshopu Kabourek dostávat novinky a nabídky e-mailem</span></label></div>' +
@@ -444,6 +449,7 @@
       firstName: clean(el.fn.value),
       lastName: clean(el.ln.value),
       email: clean(el.em.value).toLowerCase(),
+      message: String(el.vz.value || '').trim().slice(0, 1000),
       consent: el.ok.checked,
       marketing: el.mk.checked,
       web: el.web.value
